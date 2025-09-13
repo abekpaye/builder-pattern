@@ -1,7 +1,7 @@
 public class Product {
     private final int id;
     private final String name;
-    private final int price;
+    private final double price;
     private final String brand;
     private final String color;
     private final String size;
@@ -23,7 +23,7 @@ public class Product {
     static class Builder {
         private int id;
         private String name;
-        private int price;
+        private double price;
         private String brand;
         private String color;
         private String size;
@@ -37,7 +37,7 @@ public class Product {
             return this;
         }
 
-        public Builder setPrice(int price){
+        public Builder setPrice(double price){
             this.price = price;
             return this;
         }
@@ -58,6 +58,15 @@ public class Product {
         }
 
         public Product build(){
+            if (id <= 0) {
+                throw new IllegalStateException("Id must be positive");
+            }
+            if (name == null || name.isEmpty()) {
+                throw new IllegalStateException("Product must have a name");
+            }
+            if (price <= 0) {
+                throw new IllegalStateException("Product must have a positive price");
+            }
             return new Product(this);
         }
 
